@@ -3,13 +3,13 @@ import 'package:flutter/foundation.dart';
 class ApiUrl {
   static String get baseUrl {
     if (kIsWeb) {
-      return 'http://localhost/toko-api/public';
+      return 'http://localhost/toko_api/public';
     }
     if (defaultTargetPlatform == TargetPlatform.android) {
       // Android emulator cannot access host machine via localhost.
-      return 'http://10.0.2.2/toko-api/public';
+      return 'http://10.0.2.2/toko_api/public';
     }
-    return 'http://localhost/toko-api/public';
+    return 'http://localhost/toko_api/public';
   }
 
   static String get registrasi => '$baseUrl/registrasi';

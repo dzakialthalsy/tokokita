@@ -28,7 +28,7 @@ class _ProdukDetailState extends State<ProdukDetail> {
               style: const TextStyle(fontSize: 18.0),
             ),
             Text(
-              "Harga : Rp. ${widget.produk!.hargaProduk.toString()}",
+              "Harga : Rp. ${widget.produk!.harga.toString()}",
               style: const TextStyle(fontSize: 18.0),
             ),
             _tombolHapusEdit(),

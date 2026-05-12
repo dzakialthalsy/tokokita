@@ -36,8 +36,7 @@ class _ProdukFormState extends State<ProdukForm> {
         tombolSubmit = "UBAH";
         _kodeProdukTextboxController.text = widget.produk!.kodeProduk!;
         _namaProdukTextboxController.text = widget.produk!.namaProduk!;
-        _hargaProdukTextboxController.text = widget.produk!.hargaProduk
-            .toString();
+        _hargaProdukTextboxController.text = widget.produk!.harga.toString();
       });
     } else {
       judul = "TAMBAH PRODUK";
@@ -141,7 +140,7 @@ class _ProdukFormState extends State<ProdukForm> {
     Produk createProduk = Produk(id: null);
     createProduk.kodeProduk = _kodeProdukTextboxController.text;
     createProduk.namaProduk = _namaProdukTextboxController.text;
-    createProduk.hargaProduk = int.parse(_hargaProdukTextboxController.text);
+    createProduk.harga = int.parse(_hargaProdukTextboxController.text);
     ProdukBloc.addProduk(produk: createProduk).then(
       (value) {
         Navigator.of(context).push(
@@ -172,7 +171,7 @@ class _ProdukFormState extends State<ProdukForm> {
     updateProduk.id = widget.produk!.id;
     updateProduk.kodeProduk = _kodeProdukTextboxController.text;
     updateProduk.namaProduk = _namaProdukTextboxController.text;
-    updateProduk.hargaProduk = int.parse(_hargaProdukTextboxController.text);
+    updateProduk.harga = int.parse(_hargaProdukTextboxController.text);
     ProdukBloc.updateProduk(produk: updateProduk).then(
       (value) {
         Navigator.of(context).push(

@@ -70,7 +70,7 @@ class _ProdukPageState extends State<ProdukPage> {
 class ListProduk extends StatelessWidget {
   final List? list;
 
-  const ListProduk({Key? key, this.list}) : super(key: key);
+  ListProduk({Key? key, this.list}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +86,7 @@ class ListProduk extends StatelessWidget {
 class ItemProduk extends StatelessWidget {
   final Produk produk;
 
-  const ItemProduk({Key? key, required this.produk}) : super(key: key);
+  ItemProduk({required this.produk});
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +100,7 @@ class ItemProduk extends StatelessWidget {
       child: Card(
         child: ListTile(
           title: Text(produk.namaProduk!),
-          subtitle: Text(produk.hargaProduk.toString()),
+          subtitle: Text(produk.harga.toString()),
         ),
       ),
     );

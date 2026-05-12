@@ -23,7 +23,7 @@ class ProdukBloc {
     var body = {
       'kode_produk': produk!.kodeProduk,
       'nama_produk': produk.namaProduk,
-      'harga': produk.hargaProduk.toString()
+      'harga': produk.harga.toString(),
     };
 
     var response = await Api().post(apiUrl, body);
@@ -31,13 +31,13 @@ class ProdukBloc {
     return jsonObj['status'];
   }
 
-  static Future updateProduk({required Produk produk}) async { 
+  static Future updateProduk({required Produk produk}) async {
     String apiUrl = ApiUrl.updateProduk(produk.id!);
 
     var body = {
       'kode_produk': produk.kodeProduk,
       'nama_produk': produk.namaProduk,
-      'harga': produk.hargaProduk.toString()
+      'harga': produk.harga.toString(),
     };
     print("Body : $body");
     var response = await Api().post(apiUrl, body);
