@@ -11,8 +11,7 @@ class WarningDialog extends StatelessWidget {
   final String? description;
   final VoidCallback? okClick;
 
-  const WarningDialog({Key? key, this.description, this.okClick})
-    : super(key: key);
+  const WarningDialog({super.key, this.description, this.okClick});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +25,7 @@ class WarningDialog extends StatelessWidget {
     );
   }
 
-  dialogContent(BuildContext context) {
+  Widget dialogContent(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(
         top: Consts.padding,
@@ -70,7 +69,7 @@ class WarningDialog extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 Navigator.of(context).pop(); // To close the dialog
-                okClick!();
+                okClick?.call();
               },
               child: const Text("OK"),
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tokokita/helpers/user_info.dart';
 import 'package:tokokita/ui/login_page.dart';
+import 'package:tokokita/ui/produk_pembeli_page.dart';
 import 'package:tokokita/ui/produk_page.dart';
 
 void main() {
@@ -8,10 +9,10 @@ void main() {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
-  _MyAppState createState() => _MyAppState();
+  State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
@@ -26,8 +27,11 @@ class _MyAppState extends State<MyApp> {
   void isLogin() async {
     var token = await UserInfo().getToken();
     if (token != null) {
+      final role = await UserInfo().getUserRole();
       setState(() {
-        page = const ProdukPage();
+        page = role == 'pembeli'
+            ? const ProdukPembeliPage()
+            : const ProdukPage();
       });
     } else {
       setState(() {

@@ -11,8 +11,7 @@ class SuccessDialog extends StatelessWidget {
   final String? description;
   final VoidCallback? okClick;
 
-  const SuccessDialog({Key? key, this.description, this.okClick})
-    : super(key: key);
+  const SuccessDialog({super.key, this.description, this.okClick});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +25,7 @@ class SuccessDialog extends StatelessWidget {
     );
   }
 
-  dialogContent(BuildContext context) {
+  Widget dialogContent(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(
         top: Consts.padding,
@@ -70,7 +69,7 @@ class SuccessDialog extends StatelessWidget {
             child: OutlinedButton(
               onPressed: () {
                 Navigator.of(context).pop(); // To close the dialog
-                okClick!();
+                okClick?.call();
               },
               child: const Text("OK"),
             ),

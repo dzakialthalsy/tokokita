@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 class ApiUrl {
   static String get baseUrl {
     if (kIsWeb) {
-      return 'http://localhost/toko_api/public';
+      return 'http://127.0.0.1/toko_api/public';
     }
     if (defaultTargetPlatform == TargetPlatform.android) {
       // Android emulator cannot access host machine via localhost.
@@ -18,7 +18,7 @@ class ApiUrl {
   static String get createProduk => '$baseUrl/produk';
 
   static String updateProduk(int id) {
-    return '$baseUrl/produk/$id/update';
+    return '$baseUrl/produk/$id';
   }
 
   static String showProduk(int id) {
@@ -27,5 +27,9 @@ class ApiUrl {
 
   static String deleteProduk(int id) {
     return '$baseUrl/produk/$id';
+  }
+
+  static String beliProduk(int id) {
+    return '$baseUrl/produk/$id/beli';
   }
 }

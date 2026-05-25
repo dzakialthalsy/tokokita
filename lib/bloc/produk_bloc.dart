@@ -24,6 +24,8 @@ class ProdukBloc {
       'kode_produk': produk!.kodeProduk,
       'nama_produk': produk.namaProduk,
       'harga': produk.harga.toString(),
+      'gambar': produk.gambar,
+      'persediaan': (produk.persediaan ?? 0).toString(),
     };
 
     var response = await Api().post(apiUrl, body);
@@ -38,9 +40,10 @@ class ProdukBloc {
       'kode_produk': produk.kodeProduk,
       'nama_produk': produk.namaProduk,
       'harga': produk.harga.toString(),
+      'gambar': produk.gambar,
+      'persediaan': (produk.persediaan ?? 0).toString(),
     };
-    print("Body : $body");
-    var response = await Api().post(apiUrl, body);
+    var response = await Api().put(apiUrl, body);
     var jsonObj = json.decode(response.body);
     return jsonObj['data'];
   }
@@ -51,5 +54,13 @@ class ProdukBloc {
     var response = await Api().delete(apiUrl);
     var jsonObj = json.decode(response.body);
     return (jsonObj as Map<String, dynamic>)['data'];
+  }
+
+  static Future<Produk> beliProduk({required int id}) async {
+    String apiUrl = ApiUrl.beliProduk(id);
+
+    var response = await Api().post(apiUrl, {});
+    var jsonObj = json.decode(response.body);
+    return Produk.fromJson((jsonObj as Map<String, dynamic>)['data']);
   }
 }

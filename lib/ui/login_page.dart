@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:tokokita/bloc/login_bloc.dart';
 import 'package:tokokita/helpers/user_info.dart';
+import 'package:tokokita/ui/produk_pembeli_page.dart';
 import 'package:tokokita/ui/produk_page.dart';
 import 'package:tokokita/ui/registrasi_page.dart';
 import 'package:tokokita/widget/warning_dialog.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({Key? key}) : super(key: key);
+  const LoginPage({super.key});
 
   @override
-  _LoginPageState createState() => _LoginPageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
@@ -104,10 +105,31 @@ class _LoginPageState extends State<LoginPage> {
       }
       await UserInfo().setToken(value.token!);
       await UserInfo().setUserId(value.userID!);
+      await UserInfo().setUserEmail(value.userEmail!);
+      if (value.userNama != null) {
+        await UserInfo().setUserNama(value.userNama!);
+      }
+      if (value.userNoHp != null) {
+        await UserInfo().setUserNoHp(value.userNoHp!);
+      }
+      if (value.userAlamat != null) {
+        await UserInfo().setUserAlamat(value.userAlamat!);
+      }
+      if (value.userTanggalLahir != null) {
+        await UserInfo().setUserTanggalLahir(value.userTanggalLahir!);
+      }
+      if (value.userFoto != null) {
+        await UserInfo().setUserFoto(value.userFoto!);
+      }
+      await UserInfo().setUserRole(value.userRole ?? 'pembeli');
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const ProdukPage()),
+        MaterialPageRoute(
+          builder: (context) => value.userRole == 'pengelola'
+              ? const ProdukPage()
+              : const ProdukPembeliPage(),
+        ),
       );
     } catch (error) {
       if (!mounted) return;

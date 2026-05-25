@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:tokokita/model/produk.dart';
 import 'package:tokokita/ui/produk_form.dart';
+import 'package:tokokita/bloc/produk_bloc.dart';
 
 class ProdukDetail extends StatefulWidget {
-  Produk? produk;
+  final Produk? produk;
 
-  ProdukDetail({Key? key, this.produk}) : super(key: key);
+  const ProdukDetail({super.key, this.produk});
 
   @override
-  _ProdukDetailState createState() => _ProdukDetailState();
+  State<ProdukDetail> createState() => _ProdukDetailState();
 }
 
 class _ProdukDetailState extends State<ProdukDetail> {
@@ -19,6 +20,14 @@ class _ProdukDetailState extends State<ProdukDetail> {
       body: Center(
         child: Column(
           children: [
+            widget.produk!.gambar != null
+                ? Image.network(
+                    widget.produk!.gambar!,
+                    width: 200,
+                    height: 200,
+                    fit: BoxFit.cover,
+                  )
+                : const Icon(Icons.image_not_supported, size: 100),
             Text(
               "Kode : ${widget.produk!.kodeProduk}",
               style: const TextStyle(fontSize: 20.0),
@@ -29,6 +38,14 @@ class _ProdukDetailState extends State<ProdukDetail> {
             ),
             Text(
               "Harga : Rp. ${widget.produk!.harga.toString()}",
+              style: const TextStyle(fontSize: 18.0),
+            ),
+            Text(
+              "Persediaan : ${widget.produk!.persediaan ?? 0}",
+              style: const TextStyle(fontSize: 18.0),
+            ),
+            Text(
+              "Gambar : ${widget.produk!.gambar}",
               style: const TextStyle(fontSize: 18.0),
             ),
             _tombolHapusEdit(),
@@ -45,13 +62,17 @@ class _ProdukDetailState extends State<ProdukDetail> {
         //Tombol Edit
         OutlinedButton(
           child: const Text("EDIT"),
-          onPressed: () {
-            Navigator.push(
+          onPressed: () async {
+            final result = await Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (context) => ProdukForm(produk: widget.produk!),
               ),
             );
+            if (!mounted) return;
+            if (result == true) {
+              Navigator.pop(context, true);
+            }
           },
         ),
         //Tombol Hapus
@@ -70,13 +91,15 @@ class _ProdukDetailState extends State<ProdukDetail> {
         //tombol hapus
         OutlinedButton(
           child: const Text("Ya"),
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ProdukForm(produk: widget.produk!),
-              ),
+          onPressed: () async {
+            final deleted = await ProdukBloc.deleteProduk(
+              id: widget.produk!.id!,
             );
+            if (!mounted) return;
+            Navigator.pop(context); // close dialog
+            if (deleted) {
+              Navigator.pop(context, true);
+            }
           },
         ),
         //tombol batal
